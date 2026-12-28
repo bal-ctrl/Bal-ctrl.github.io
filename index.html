@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suivie consommation</title>
+<meta name="claude:search" content="Application mobile de suivi de consommation d'électricité (bihoraire) et de gaz. On saisit les index du compteur, elle calcule les kWh consommés et le coût en euros avec les tarifs mensuels du fournisseur. Tableau de bord par mois, historique des relevés, analyse par jour de la semaine, réglage des tarifs. Ressemble à un carnet de relevés de compteurs.">
+<meta name="theme-color" content="#2a1c12">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Consommation">
+<script>try{var v=localStorage.getItem("suivie-style");document.documentElement.setAttribute("data-style",v==="b"||v==="c"?v:"a")}catch(e){document.documentElement.setAttribute("data-style","a")}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"/></svg></span><h1>Suivie consommation</h1></div>
+    <div class="top-r"><div id="status" class="status" hidden></div><button id="stylebtn" class="style-btn" type="button" data-act="style" aria-label="Changer de style" title="Changer de style"><svg viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button></div>
+  </header>
+  <div id="banner" class="banner" hidden></div>
+  <main id="main" tabindex="-1"><p class="loading">Chargement de vos relevés…</p></main>
+</div>
+
+<nav class="tabs" aria-label="Navigation principale">
+  <a href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10"/></svg><span>Accueil</span></a>
+  <a href="#historique" data-tab="historique"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Relevés</span></a>
+  <a href="#releve" data-tab="releve" class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Nouveau</span></a>
+  <a href="#analyse" data-tab="analyse"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Analyse</span></a>
+  <a href="#reglages" data-tab="reglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg><span>Réglages</span></a>
+</nav>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-back" data-act="close-sheet"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="grab" aria-hidden="true"></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+<div id="lock" class="lock" hidden><form id="lockform" class="lockbox" novalidate><div class="logo big" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"/></svg></div><h2>Suivie consommation</h2><p class="hint">Entrez votre code secret pour ouvrir vos relevés.</p><div class="field"><label for="lockpw">Code secret</label><input id="lockpw" type="password" autocomplete="off"></div><p id="lockerr" class="cerr" role="alert"></p><button class="btn" type="submit">Ouvrir</button></form></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
